@@ -164,8 +164,7 @@ def _batch_factor(items, results):
                                 s = isqrt(part)
                                 if s * s == part:
                                     if _is_prime(s):
-                                        results[orig].append(s)
-                                        results[orig].append(s)
+                                        results[orig].extend((s, s))
                                     else:
                                         pending.append((s, orig))
                                         pending.append((s, orig))
@@ -259,8 +258,7 @@ def _solve(nums):
         s = isqrt(rem)
         if s * s == rem:
             if _is_prime(s):
-                results[n].append(s)
-                results[n].append(s)
+                results[n].extend((s, s))
             else:
                 final.append((s, n))
                 final.append((s, n))
